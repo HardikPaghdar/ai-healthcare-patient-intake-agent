@@ -1,0 +1,83 @@
+{
+  "info": {
+    "name": "AI Healthcare Patient Intake Agent",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "runId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Run sample",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.set('runId', pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patient\": \"Patient DEMO-042\",\n  \"consent\": \"Permission granted\",\n  \"department\": \"Dental\",\n  \"preferred\": \"Morning\",\n  \"reason\": \"Book an appointment and schedule a clinic visit next week.\",\n  \"history\": \"Returning demo patient; requests an updated registration form.\"\n}"
+        },
+        "url": "{{baseUrl}}/api/runs"
+      }
+    },
+    {
+      "name": "Confirm next action",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"action\": \"Confirm receipt\"}"
+        },
+        "url": "{{baseUrl}}/api/runs/{{runId}}/action"
+      }
+    },
+    {
+      "name": "History",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/runs"
+      }
+    },
+    {
+      "name": "Download output",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/runs/{{runId}}/download"
+      }
+    }
+  ]
+}
