@@ -1,0 +1,80 @@
+{
+  "brand": "Intake Desk",
+  "icon": "✚",
+  "industry": "HEALTHCARE ADMINISTRATION",
+  "title": "AI Healthcare Patient Intake Agent",
+  "accent": "#236d98",
+  "tint": "#e5f3fb",
+  "description": "Collect fictional registration details, organize administrative requests, and route to a staff review queue.",
+  "form_title": "Patient intake form",
+  "form_subtitle": "Fictional examples only. Never enter patient information.",
+  "steps": [
+    [
+      "Permission check",
+      "Confirm synthetic-data permission"
+    ],
+    [
+      "Organize request",
+      "Classify administrative intent"
+    ],
+    [
+      "Staff review",
+      "Review queue and receipt"
+    ]
+  ],
+  "fields": [
+    {
+      "name": "patient",
+      "label": "Fictional patient alias",
+      "type": "text"
+    },
+    {
+      "name": "consent",
+      "label": "Permission",
+      "type": "text",
+      "options": [
+        "Permission granted",
+        "Not granted"
+      ]
+    },
+    {
+      "name": "department",
+      "label": "Requested department",
+      "type": "text",
+      "options": [
+        "General practice",
+        "Dental",
+        "Physiotherapy",
+        "Unsure"
+      ]
+    },
+    {
+      "name": "preferred",
+      "label": "Preferred appointment time",
+      "type": "text",
+      "options": [
+        "Morning",
+        "Afternoon",
+        "Any"
+      ]
+    },
+    {
+      "name": "reason",
+      "label": "Administrative request",
+      "type": "textarea"
+    },
+    {
+      "name": "history",
+      "label": "Fictional history note",
+      "type": "textarea"
+    }
+  ],
+  "sample": {
+    "patient": "Patient DEMO-042",
+    "consent": "Permission granted",
+    "department": "Dental",
+    "preferred": "Morning",
+    "reason": "Book an appointment and schedule a clinic visit next week.",
+    "history": "Returning demo patient; requests an updated registration form."
+  }
+}
